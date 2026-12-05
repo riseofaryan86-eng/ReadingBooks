@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOUNDER & FINANCE ROADMAP // 1 Chapter A Day</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#121215',
+            surfaceHover: '#18181c',
+            borderSubtle: '#27272a',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    /* Smooth progress bar transitions */
+    .progress-fill {
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom checkbox checkmark animation */
+    .check-pop {
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.75); }
+      100% { transform: scale(1); }
+    }
+
+    /* Subtle celebratory glow when a book hits 100% */
+    .book-complete-glow {
+      box-shadow: 0 0 30px -8px rgba(16, 185, 129, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Header & Global Dashboard -->
+    <header class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-medium tracking-wide mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            MAXIMUM OUTPUT • 5 PHASES • 15 MINS / DAY
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            FINANCE &amp; FOUNDER ROADMAP <span class="text-zinc-500 font-mono font-normal text-xl sm:text-2xl">// 1 CHAPTER A DAY</span>
+          </h1>
+          <p class="text-zinc-400 text-sm mt-1">
+            Personal Finance + Entrepreneurship sequenced for maximum leverage. Tick 1 chapter daily alongside JEE prep.
+          </p>
+        </div>
+
+        <!-- Reset Progress Action -->
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button
+            id="btn-reset-trigger"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-surface border border-borderSubtle text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/5 text-xs font-medium transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Stats & Overall Progress Card -->
+      <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-2xl shadow-black/60">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
+          <div class="bg-obsidian/70 border border-borderSubtle/80 rounded-xl p-3.5">
+            <div class="text-xs text-zinc-400 font-medium">Overall Mastery</div>
+            <div id="global-percent" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400 mt-1">0%</div>
+          </div>
+          <div class="bg-obsidian/70 border border-borderSubtle/80 rounded-xl p-3.5">
+            <div class="text-xs text-zinc-400 font-medium">Chapters Read</div>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+              <span id="global-chapters-done">0</span><span id="global-chapters-total" class="text-base text-zinc-500 font-normal">/144</span>
+            </div>
+          </div>
+          <div class="bg-obsidian/70 border border-borderSubtle/80 rounded-xl p-3.5">
+            <div class="text-xs text-zinc-400 font-medium">Books Finished</div>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 mt-1">
+              <span id="global-books-done">0</span><span id="global-books-total" class="text-base text-zinc-500 font-normal">/10</span>
+            </div>
+          </div>
+          <div class="bg-obsidian/70 border border-borderSubtle/80 rounded-xl p-3.5">
+            <div class="text-xs text-zinc-400 font-medium">Est. Days Left</div>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-zinc-100 mt-1">
+              <span id="global-days-left">144</span><span class="text-xs text-zinc-500 font-sans font-normal ml-1">days</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="text-zinc-400 font-medium">Total Curriculum Progress</span>
+            <span id="global-status-label" class="font-mono text-zinc-400">Ready to start Day 1</span>
+          </div>
+          <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-borderSubtle/80 p-0.5">
+            <div
+              id="global-progress-bar"
+              class="progress-fill h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase & Status Filter Controls -->
+      <div class="flex flex-col gap-3 mt-6">
+        <!-- Phase Selector Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Filter by Phase">
+          <button
+            type="button"
+            data-phase="all"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 shadow-sm"
+          >
+            All 5 Phases
+          </button>
+          <button
+            type="button"
+            data-phase="1"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+          >
+            Phase 1: Mindset
+          </button>
+          <button
+            type="button"
+            data-phase="2"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+          >
+            Phase 2: Mechanics
+          </button>
+          <button
+            type="button"
+            data-phase="3"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+          >
+            Phase 3: Validation
+          </button>
+          <button
+            type="button"
+            data-phase="4"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+          >
+            Phase 4: Offers &amp; Systems
+          </button>
+          <button
+            type="button"
+            data-phase="5"
+            class="phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700"
+          >
+            Phase 5: Leverage &amp; Grit
+          </button>
+        </div>
+
+        <!-- Secondary Status Filter & Expand/Collapse -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1 rounded-xl bg-surface border border-borderSubtle" role="tablist">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-zinc-800 text-white shadow-sm"
+            >
+              All Books
+            </button>
+            <button
+              type="button"
+              data-filter="in-progress"
+              class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200"
+            >
+              In Progress
+            </button>
+            <button
+              type="button"
+              data-filter="completed"
+              class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200"
+            >
+              Completed
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-zinc-500">
+            <button id="btn-expand-all" type="button" class="hover:text-zinc-300 transition-colors px-2 py-1 rounded-lg">
+              Expand All
+            </button>
+            <span>•</span>
+            <button id="btn-collapse-all" type="button" class="hover:text-zinc-300 transition-colors px-2 py-1 rounded-lg">
+              Collapse All
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Books & Phases Container -->
+    <main id="books-container" class="space-y-6"></main>
+
+    <!-- Empty Filter State -->
+    <div id="empty-filter-state" class="hidden bg-surface border border-borderSubtle rounded-2xl p-10 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-zinc-800/80 border border-borderSubtle flex items-center justify-center mx-auto mb-3 text-zinc-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-white">No books match this filter</h3>
+      <p class="text-xs text-zinc-400 mt-1 max-w-sm mx-auto">
+        Switch back to "All 5 Phases" and "All Books" to view your complete reading roadmap and log today's chapter.
+      </p>
+      <button
+        id="btn-reset-filter"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/25 text-xs font-semibold transition-all"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="mt-12 pt-6 border-t border-borderSubtle/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <span>Progress auto-saves locally in your browser.</span>
+      <span class="font-mono text-zinc-400">Consistency &gt; Intensity</span>
+    </footer>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-borderSubtle rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center mb-4">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-white">Reset All Reading Progress?</h3>
+      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+        This will clear all checked chapters across all 5 phases (10 books) and reset your counters back to 0%. This action cannot be undone.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button
+          id="btn-cancel-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="btn-confirm-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors"
+        >
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-40 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="bg-zinc-900 border border-emerald-500/30 text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-medium">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Chapter logged!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Unified 5-Phase Maximum-Output Curriculum (10 Books, 144 Chapters Total)
+     * Sequenced chronologically for highest leverage:
+     * Phase 1: Mindset & First Principles (Days 1–34)
+     * Phase 2: Personal Cash Flow & Business Mechanics (Days 35–59)
+     * Phase 3: Customer Discovery & Lean Testing (Days 60–79)
+     * Phase 4: High-Leverage Offers & Automated Systems (Days 80–112)
+     * Phase 5: Asymmetric Wealth & Founder Grit (Days 113–144)
+     */
+    const CURRICULUM = [
+      // ==================== PHASE 1 ====================
+      {
+        id: 'book-psych-money',
+        phaseNum: '1',
+        phaseBadge: 'PHASE 1 • MINDSET & FIRST PRINCIPLES',
+        dayRange: 'DAYS 1–20',
+        category: 'Personal Finance',
+        phaseColor: 'emerald',
+        title: 'The Psychology of Money',
+        author: 'Morgan Housel',
+        tagline: 'Master financial behavior, patience, and compounding before touching a single rupee.',
+        chapters: [
+          "No One’s Crazy",
+          "Luck & Risk",
+          "Never Enough",
+          "Confounding Compounding",
+          "Getting Wealthy vs. Staying Wealthy",
+          "Tails, You Win",
+          "Freedom",
+          "Man in the Car Paradox",
+          "Wealth is What You Don’t See",
+          "Save Money",
+          "Reasonable > Rational",
+          "Surprise!",
+          "Room for Error",
+          "You’ll Change",
+          "Nothing’s Free",
+          "You & Me",
+          "The Seduction of Pessimism",
+          "When You’ll Believe Anything",
+          "All Together Now",
+          "Confessions"
+        ]
+      },
+      {
+        id: 'book-zero-to-one',
+        phaseNum: '1',
+        phaseBadge: 'PHASE 1 • MINDSET & FIRST PRINCIPLES',
+        dayRange: 'DAYS 21–34',
+        category: 'Entrepreneurship',
+        phaseColor: 'emerald',
+        title: 'Zero to One',
+        author: 'Peter Thiel',
+        tagline: 'Learn contrarian founder thinking—how to create monopolies instead of copying crowded markets.',
+        chapters: [
+          "The Challenge of the Future",
+          "Party Like It's 1999",
+          "All Happy Companies Are Different",
+          "The Ideology of Competition",
+          "Last Mover Advantage",
+          "You Are Not a Lottery Ticket",
+          "Follow the Money",
+          "Secrets",
+          "Foundations",
+          "The Mechanics of Mafia",
+          "If You Build It, Will They Come?",
+          "Man and Machine",
+          "Seeing Green",
+          "The Founder's Paradox"
+        ]
+      },
+
+      // ==================== PHASE 2 ====================
+      {
+        id: 'book-lets-talk-money',
+        phaseNum: '2',
+        phaseBadge: 'PHASE 2 • CASH FLOW & BUSINESS MECHANICS',
+        dayRange: 'DAYS 35–47',
+        category: 'Personal Finance',
+        phaseColor: 'amber',
+        title: "Let's Talk Money",
+        author: 'Monika Halan',
+        tagline: 'Build an unbreakable Indian personal money system (emergency fund, insurance & mutual funds) so you can take startup risks.',
+        chapters: [
+          "A Quick Reality Check",
+          "Money Flows: The Three-Jar System",
+          "Emergency Fund: Your First Step",
+          "Protecting Your Family: Term Life Insurance",
+          "Protecting Your Health: Health Insurance",
+          "Investing: Getting Started",
+          "Debt Mutual Funds",
+          "Equity Mutual Funds",
+          "Asset Allocation",
+          "Will & Estate Planning",
+          "Financial Planners",
+          "A Quick Recap",
+          "Your Money Checklist"
+        ]
+      },
+      {
+        id: 'book-personal-mba',
+        phaseNum: '2',
+        phaseBadge: 'PHASE 2 • CASH FLOW & BUSINESS MECHANICS',
+        dayRange: 'DAYS 48–59',
+        category: 'Entrepreneurship',
+        phaseColor: 'amber',
+        title: 'The Personal MBA',
+        author: 'Josh Kaufman',
+        tagline: 'Understand the 5 core engines of every business—value creation, marketing, sales, delivery, and finance.',
+        chapters: [
+          "How Businesses Work",
+          "Value Creation",
+          "Marketing",
+          "Sales",
+          "Value Delivery",
+          "Finance",
+          "The Human Mind",
+          "Working With Yourself",
+          "Working With Others",
+          "Understanding Systems",
+          "Analyzing Systems",
+          "Improving Systems"
+        ]
+      },
+
+      // ==================== PHASE 3 ====================
+      {
+        id: 'book-mom-test',
+        phaseNum: '3',
+        phaseBadge: 'PHASE 3 • CUSTOMER DISCOVERY & LEAN TESTING',
+        dayRange: 'DAYS 60–67',
+        category: 'Entrepreneurship',
+        phaseColor: 'sky',
+        title: 'The Mom Test',
+        author: 'Rob Fitzpatrick',
+        tagline: 'Talk to real customers without getting lied to—validate pain points before writing code or spending money.',
+        chapters: [
+          "The Mom Test",
+          "Avoiding Bad Data",
+          "Asking Important Questions",
+          "Keeping It Casual",
+          "Commitment and Advancement",
+          "Finding Conversations",
+          "Choosing Your Customers",
+          "Running the Process"
+        ]
+      },
+      {
+        id: 'book-lean-startup',
+        phaseNum: '3',
+        phaseBadge: 'PHASE 3 • CUSTOMER DISCOVERY & LEAN TESTING',
+        dayRange: 'DAYS 68–79',
+        category: 'Entrepreneurship',
+        phaseColor: 'sky',
+        title: 'The Lean Startup',
+        author: 'Eric Ries',
+        tagline: 'Master Build-Measure-Learn loops and rapid MVPs to test business ideas cheaply and pivot fast.',
+        chapters: [
+          "Start",
+          "Define",
+          "Learn",
+          "Experiment",
+          "Leap",
+          "Test",
+          "Measure",
+          "Pivot (or Persevere)",
+          "Batch",
+          "Grow",
+          "Adapt",
+          "Innovate"
+        ]
+      },
+
+      // ==================== PHASE 4 ====================
+      {
+        id: 'book-100m-offers',
+        phaseNum: '4',
+        phaseBadge: 'PHASE 4 • OFFERS & AUTOMATED SYSTEMS',
+        dayRange: 'DAYS 80–97',
+        category: 'Entrepreneurship',
+        phaseColor: 'violet',
+        title: '$100M Offers',
+        author: 'Alex Hormozi',
+        tagline: 'Engineer high-margin Grand Slam Offers, pricing power, scarcity, and guarantees customers cannot refuse.',
+        chapters: [
+          "How We Got Here",
+          "Grand Slam Offers",
+          "Pricing: The Commodity Problem",
+          "Pricing: Finding The Right Market",
+          "Pricing: Charge What It's Worth",
+          "Value Offer: The Value Equation",
+          "Free Goodwill",
+          "Value Offer: The Thought Process",
+          "Value Offer: Creating Your Grand Slam Offer Part I",
+          "Value Offer: Creating Your Grand Slam Offer Part II",
+          "Enhancing The Offer: Scarcity",
+          "Enhancing The Offer: Urgency",
+          "Enhancing The Offer: Bonuses",
+          "Enhancing The Offer: Guarantees",
+          "Enhancing The Offer: Naming",
+          "Execution",
+          "Your First $100K",
+          "Summary & Next Steps"
+        ]
+      },
+      {
+        id: 'book-emyth-revisited',
+        phaseNum: '4',
+        phaseBadge: 'PHASE 4 • OFFERS & AUTOMATED SYSTEMS',
+        dayRange: 'DAYS 98–112',
+        category: 'Entrepreneurship',
+        phaseColor: 'violet',
+        title: 'The E-Myth Revisited',
+        author: 'Michael E. Gerber',
+        tagline: 'Escape self-employed burnout by building repeatable systems so your company runs without you.',
+        chapters: [
+          "The Entrepreneurial Myth",
+          "The Entrepreneur, the Manager, and the Technician",
+          "Infancy: The Technician's Phase",
+          "Adolescence: Getting Some Help",
+          "Beyond the Comfort Zone",
+          "Maturity and the Entrepreneurial Perspective",
+          "The Turn-Key Revolution",
+          "The Franchise Prototype",
+          "Working On Your Business, Not In It",
+          "The Business Development Process",
+          "Your Primary Aim",
+          "Your Strategic Objective",
+          "Your Organizational Strategy",
+          "Your Management Strategy",
+          "Your People Strategy"
+        ]
+      },
+
+      // ==================== PHASE 5 ====================
+      {
+        id: 'book-naval-almanack',
+        phaseNum: '5',
+        phaseBadge: 'PHASE 5 • ASYMMETRIC WEALTH & FOUNDER GRIT',
+        dayRange: 'DAYS 113–124',
+        category: 'Wealth & Leverage',
+        phaseColor: 'rose',
+        title: 'The Almanack of Naval Ravikant',
+        author: 'Eric Jorgenson',
+        tagline: 'Scale your output with code, media, specific knowledge, and equity ownership.',
+        chapters: [
+          "Building Wealth: Seek Wealth, Not Money or Status",
+          "Building Wealth: Make Abundance for the World",
+          "Building Wealth: Free Markets & Specific Knowledge",
+          "Building Wealth: Play Long-Term Games",
+          "Building Wealth: Take on Accountability",
+          "Building Wealth: Build or Buy Equity",
+          "Building Wealth: Find Leverage",
+          "Building Wealth: Judgment & Prioritization",
+          "Building Happiness: Happiness Is Learned",
+          "Building Happiness: Desire Is Suffering",
+          "Building Happiness: Saving Yourself",
+          "Philosophy: Choosing Yourself & Live Long"
+        ]
+      },
+      {
+        id: 'book-shoe-dog',
+        phaseNum: '5',
+        phaseBadge: 'PHASE 5 • ASYMMETRIC WEALTH & FOUNDER GRIT',
+        dayRange: 'DAYS 125–144',
+        category: 'Founder Memoir',
+        phaseColor: 'rose',
+        title: 'Shoe Dog',
+        author: 'Phil Knight',
+        tagline: 'Experience the unfiltered 18-year war of building Nike from a crazy idea and $50 into an iconic empire.',
+        chapters: [
+          "Dawn",
+          "1962",
+          "1963",
+          "1964",
+          "1965",
+          "1966",
+          "1967",
+          "1968",
+          "1969",
+          "1970",
+          "1971",
+          "1972",
+          "1973",
+          "1974",
+          "1975",
+          "1976",
+          "1977",
+          "1978",
+          "1979",
+          "1980 & Night"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'founder_finance_tracker_v2';
+    const LEGACY_STORAGE_KEY = 'finance_roadmap_progress_v1';
+    const EXPANDED_KEY = 'founder_finance_expanded_v2';
+
+    // State
+    let completedMap = {}; // e.g., { "book-psych-money-0": true }
+    let expandedBooks = {
+      'book-psych-money': true
+    };
+    let activePhase = 'all'; // 'all' | '1' | '2' | '3' | '4' | '5'
+    let activeFilter = 'all'; // 'all' | 'in-progress' | 'completed'
+    let toastTimer = null;
+
+    /**
+     * Load state safely from localStorage (with seamless migration from v1)
+     */
+    function loadState() {
+      try {
+        const savedProgress = localStorage.getItem(STORAGE_KEY);
+        if (savedProgress) {
+          completedMap = JSON.parse(savedProgress) || {};
+        } else {
+          // Check if user had v1 progress and migrate it automatically
+          const legacyProgress = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyProgress) {
+            completedMap = JSON.parse(legacyProgress) || {};
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+          }
+        }
+
+        const savedExpanded = localStorage.getItem(EXPANDED_KEY);
+        if (savedExpanded) {
+          expandedBooks = { ...expandedBooks, ...JSON.parse(savedExpanded) };
+        }
+      } catch (err) {
+        console.warn('Could not read from localStorage:', err);
+      }
+    }
+
+    /**
+     * Save state safely to localStorage
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+        localStorage.setItem(EXPANDED_KEY, JSON.stringify(expandedBooks));
+      } catch (err) {
+        console.warn('Could not write to localStorage:', err);
+      }
+    }
+
+    /**
+     * Show non-intrusive toast feedback
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    /**
+     * Compute stats for a specific book
+     */
+    function getBookStats(book) {
+      const total = book.chapters.length;
+      let done = 0;
+      for (let i = 0; i < total; i++) {
+        if (completedMap[`${book.id}-${i}`]) {
+          done++;
+        }
+      }
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      const isCompleted = done === total && total > 0;
+      const isInProgress = done > 0 && done < total;
+      return { done, total, percent, isCompleted, isInProgress };
+    }
+
+    /**
+     * Update top global dashboard counters and progress bar
+     */
+    function updateGlobalDashboard() {
+      let totalChapters = 0;
+      let doneChapters = 0;
+      let doneBooks = 0;
+
+      CURRICULUM.forEach((book) => {
+        const stats = getBookStats(book);
+        totalChapters += stats.total;
+        doneChapters += stats.done;
+        if (stats.isCompleted) doneBooks++;
+      });
+
+      const overallPercent = totalChapters === 0 ? 0 : Math.round((doneChapters / totalChapters) * 100);
+      const daysLeft = totalChapters - doneChapters;
+
+      const percentEl = document.getElementById('global-percent');
+      const chaptersDoneEl = document.getElementById('global-chapters-done');
+      const chaptersTotalEl = document.getElementById('global-chapters-total');
+      const booksDoneEl = document.getElementById('global-books-done');
+      const booksTotalEl = document.getElementById('global-books-total');
+      const daysLeftEl = document.getElementById('global-days-left');
+      const progressBarEl = document.getElementById('global-progress-bar');
+      const statusLabel = document.getElementById('global-status-label');
+
+      if (percentEl) percentEl.textContent = `${overallPercent}%`;
+      if (chaptersDoneEl) chaptersDoneEl.textContent = doneChapters;
+      if (chaptersTotalEl) chaptersTotalEl.textContent = `/${totalChapters}`;
+      if (booksDoneEl) booksDoneEl.textContent = doneBooks;
+      if (booksTotalEl) booksTotalEl.textContent = `/${CURRICULUM.length}`;
+      if (daysLeftEl) daysLeftEl.textContent = daysLeft;
+      if (progressBarEl) progressBarEl.style.width = `${overallPercent}%`;
+
+      if (statusLabel) {
+        if (doneChapters === 0) {
+          statusLabel.textContent = 'Ready to start Day 1';
+          statusLabel.className = 'font-mono text-zinc-400';
+        } else if (daysLeft === 0) {
+          statusLabel.textContent = '100% Master Roadmap Complete! 🎉';
+          statusLabel.className = 'font-mono text-amber-400 font-semibold';
+        } else {
+          statusLabel.textContent = `${daysLeft} day${daysLeft === 1 ? '' : 's'} remaining at 1 ch/day`;
+          statusLabel.className = 'font-mono text-emerald-400';
+        }
+      }
+    }
+
+    /**
+     * Get Tailwind accent classes for each phase color
+     */
+    function getPhaseTheme(color) {
+      const themes = {
+        emerald: {
+          badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25',
+          bar: 'from-emerald-500 to-teal-400',
+          text: 'text-emerald-400',
+          btn: 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30',
+          check: 'bg-emerald-500 border-emerald-500 text-obsidian'
+        },
+        amber: {
+          badge: 'bg-amber-500/10 text-amber-400 border-amber-500/25',
+          bar: 'from-amber-500 to-orange-400',
+          text: 'text-amber-400',
+          btn: 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/30',
+          check: 'bg-amber-500 border-amber-500 text-obsidian'
+        },
+        sky: {
+          badge: 'bg-sky-500/10 text-sky-400 border-sky-500/25',
+          bar: 'from-sky-500 to-cyan-400',
+          text: 'text-sky-400',
+          btn: 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border-sky-500/30',
+          check: 'bg-sky-500 border-sky-500 text-obsidian'
+        },
+        violet: {
+          badge: 'bg-violet-500/10 text-violet-400 border-violet-500/25',
+          bar: 'from-violet-500 to-fuchsia-400',
+          text: 'text-violet-400',
+          btn: 'bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border-violet-500/30',
+          check: 'bg-violet-500 border-violet-500 text-obsidian'
+        },
+        rose: {
+          badge: 'bg-rose-500/10 text-rose-400 border-rose-500/25',
+          bar: 'from-rose-500 to-pink-400',
+          text: 'text-rose-400',
+          btn: 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30',
+          check: 'bg-rose-500 border-rose-500 text-obsidian'
+        }
+      };
+      return themes[color] || themes.emerald;
+    }
+
+    /**
+     * Render all filtered book cards and chapters
+     */
+    function renderBooks() {
+      const container = document.getElementById('books-container');
+      const emptyState = document.getElementById('empty-filter-state');
+      if (!container || !emptyState) return;
+
+      let html = '';
+      let visibleCount = 0;
+
+      CURRICULUM.forEach((book) => {
+        const stats = getBookStats(book);
+
+        // Phase filter
+        if (activePhase !== 'all' && book.phaseNum !== activePhase) return;
+
+        // Status filter
+        if (activeFilter === 'in-progress' && !stats.isInProgress) return;
+        if (activeFilter === 'completed' && !stats.isCompleted) return;
+
+        visibleCount++;
+        const isExpanded = !!expandedBooks[book.id];
+        const theme = getPhaseTheme(book.phaseColor);
+
+        // Find next unread chapter for quick action
+        let nextChapterIdx = -1;
+        for (let i = 0; i < book.chapters.length; i++) {
+          if (!completedMap[`${book.id}-${i}`]) {
+            nextChapterIdx = i;
+            break;
+          }
+        }
+
+        const chaptersHtml = book.chapters
+          .map((chapterTitle, idx) => {
+            const isChecked = !!completedMap[`${book.id}-${idx}`];
+            const isNext = idx === nextChapterIdx;
+            return `
+              <div
+                role="checkbox"
+                aria-checked="${isChecked}"
+                tabindex="0"
+                data-book-id="${book.id}"
+                data-chapter-idx="${idx}"
+                class="chapter-row group flex items-center justify-between gap-3 p-3 rounded-xl border transition-all cursor-pointer select-none ${
+                  isChecked
+                    ? 'bg-obsidian/40 border-borderSubtle/50 text-zinc-500'
+                    : isNext
+                    ? 'bg-surfaceHover/90 border-zinc-700/80 text-zinc-100 hover:border-zinc-500'
+                    : 'bg-obsidian/70 border-borderSubtle/70 text-zinc-300 hover:bg-surfaceHover hover:border-zinc-700'
+                }"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-5 h-5 rounded-md border flex-shrink-0 flex items-center justify-center transition-all ${
+                    isChecked
+                      ? `${theme.check} check-pop`
+                      : 'border-zinc-600 group-hover:border-zinc-400 bg-obsidian'
+                  }">
+                    ${
+                      isChecked
+                        ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+                        : ''
+                    }
+                  </div>
+                  <span class="font-mono text-xs ${isChecked ? 'text-zinc-600' : 'text-zinc-500'} flex-shrink-0">
+                    ${String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-xs sm:text-sm font-medium truncate ${isChecked ? 'line-through text-zinc-500' : ''}">
+                    ${chapterTitle}
+                  </span>
+                </div>
+                ${
+                  isNext && !isChecked
+                    ? `<span class="flex-shrink-0 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-zinc-800 text-zinc-300 border border-zinc-700">Up Next</span>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        html += `
+          <section class="bg-surface border ${
+            stats.isCompleted ? 'border-emerald-500/40 book-complete-glow' : 'border-borderSubtle'
+          } rounded-2xl p-5 sm:p-6 transition-all">
+            <!-- Top Meta Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg border font-mono text-[11px] font-bold tracking-wide ${theme.badge}">
+                  ${book.phaseBadge}
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-obsidian border border-borderSubtle text-zinc-400 font-mono text-[11px]">
+                  ${book.dayRange}
+                </span>
+                <span class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 text-[11px] font-medium">
+                  ${book.category}
+                </span>
+              </div>
+              <div class="font-mono text-sm font-bold ${stats.isCompleted ? 'text-emerald-400' : theme.text}">
+                ${stats.percent}% <span class="text-xs text-zinc-500 font-normal">(${stats.done}/${stats.total})</span>
+              </div>
+            </div>
+
+            <!-- Title & Author -->
+            <div class="mb-3">
+              <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <span>${book.title}</span>
+                ${
+                  stats.isCompleted
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">COMPLETED</span>'
+                    : ''
+                }
+              </h2>
+              <p class="text-xs text-zinc-400 font-medium mt-0.5">by ${book.author}</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${book.tagline}</p>
+            </div>
+
+            <!-- Book Progress Bar -->
+            <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-borderSubtle/80 p-0.5 mb-4">
+              <div
+                class="progress-fill h-full rounded-full bg-gradient-to-r ${
+                  stats.isCompleted ? 'from-emerald-500 to-emerald-400' : theme.bar
+                }"
+                style="width: ${stats.percent}%"
+              ></div>
+            </div>
+
+            <!-- Card Action Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                data-toggle-book="${book.id}"
+                class="btn-toggle-chapters inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian hover:bg-surfaceHover border border-borderSubtle text-xs font-semibold text-zinc-300 transition-all"
+              >
+                <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                ${isExpanded ? 'Hide Chapters' : `View All ${stats.total} Chapters`}
+              </button>
+
+              ${
+                !stats.isCompleted
+                  ? `<button
+                      type="button"
+                      data-next-book="${book.id}"
+                      class="btn-mark-next inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all ${theme.btn}"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      Mark Ch. ${nextChapterIdx + 1} Done
+                    </button>`
+                  : `<span class="text-xs font-mono text-emerald-400">All ${stats.total} chapters read ✓</span>`
+              }
+            </div>
+
+            <!-- Expandable Chapter Checklist -->
+            ${
+              isExpanded
+                ? `<div class="mt-4 pt-4 border-t border-borderSubtle/70 grid grid-cols-1 gap-2">${chaptersHtml}</div>`
+                : ''
+            }
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Handle empty filter state visibility
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      attachCardListeners();
+    }
+
+    /**
+     * Attach interactive event listeners to dynamically rendered book cards & chapters
+     */
+    function attachCardListeners() {
+      // Chapter checkbox row clicks & keyboard activation
+      document.querySelectorAll('.chapter-row').forEach((row) => {
+        const handleToggle = () => {
+          const bookId = row.getAttribute('data-book-id');
+          const chapterIdx = parseInt(row.getAttribute('data-chapter-idx'), 10);
+          toggleChapter(bookId, chapterIdx);
+        };
+        row.addEventListener('click', handleToggle);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggle();
+          }
+        });
+      });
+
+      // "Mark Next Chapter Done" buttons
+      document.querySelectorAll('.btn-mark-next').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bookId = btn.getAttribute('data-next-book');
+          markNextChapterDone(bookId);
+        });
+      });
+
+      // Expand/Collapse chapter checklist buttons
+      document.querySelectorAll('.btn-toggle-chapters').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bookId = btn.getAttribute('data-toggle-book');
+          expandedBooks[bookId] = !expandedBooks[bookId];
+          saveState();
+          renderBooks();
+        });
+      });
+    }
+
+    /**
+     * Toggle a specific chapter's completion status
+     */
+    function toggleChapter(bookId, chapterIdx) {
+      const key = `${bookId}-${chapterIdx}`;
+      const book = CURRICULUM.find((b) => b.id === bookId);
+      if (!book) return;
+
+      if (completedMap[key]) {
+        delete completedMap[key];
+      } else {
+        completedMap[key] = true;
+        const stats = getBookStats(book);
+        if (stats.isCompleted) {
+          showToast(`Finished "${book.title}"! 🎉`);
+        } else {
+          showToast(`Logged Ch. ${chapterIdx + 1}: ${book.chapters[chapterIdx]}`);
+        }
+      }
+
+      saveState();
+      updateGlobalDashboard();
+      renderBooks();
+    }
+
+    /**
+     * Mark the next unread chapter in a book as completed
+     */
+    function markNextChapterDone(bookId) {
+      const book = CURRICULUM.find((b) => b.id === bookId);
+      if (!book) return;
+
+      for (let i = 0; i < book.chapters.length; i++) {
+        const key = `${book.id}-${i}`;
+        if (!completedMap[key]) {
+          toggleChapter(bookId, i);
+          return;
+        }
+      }
+    }
+
+    /**
+     * Set active status filter and update filter pill styles
+     */
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-filter') === filter;
+        if (isTarget) {
+          btn.className = 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-zinc-800 text-white shadow-sm';
+        } else {
+          btn.className = 'filter-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-zinc-200';
+        }
+      });
+      renderBooks();
+    }
+
+    /**
+     * Set active phase filter and update phase pill styles
+     */
+    function setPhase(phase) {
+      activePhase = phase;
+      document.querySelectorAll('.phase-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-phase') === phase;
+        if (isTarget) {
+          btn.className = 'phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 shadow-sm';
+        } else {
+          btn.className = 'phase-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-200 hover:border-zinc-700';
+        }
+      });
+      renderBooks();
+    }
+
+    /**
+     * Initialize App
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateGlobalDashboard();
+      renderBooks();
+
+      // Phase button listeners
+      document.querySelectorAll('.phase-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPhase(btn.getAttribute('data-phase'));
+        });
+      });
+
+      // Status filter button listeners
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      document.getElementById('btn-reset-filter').addEventListener('click', () => {
+        setPhase('all');
+        setFilter('all');
+      });
+
+      // Expand / Collapse All buttons
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        CURRICULUM.forEach((b) => (expandedBooks[b.id] = true));
+        saveState();
+        renderBooks();
+      });
+
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        CURRICULUM.forEach((b) => (expandedBooks[b.id] = false));
+        saveState();
+        renderBooks();
+      });
+
+      // Reset Modal Controls
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-trigger').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        completedMap = {};
+        saveState();
+        updateGlobalDashboard();
+        renderBooks();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('All reading progress has been reset.');
+      });
+    });
+  </script>
+</body>
+</html>
